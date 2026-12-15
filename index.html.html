@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ไขปริศนา พระธาตุไร้เงา จ.นครศรีธรรมราช | สื่อการเรียนรู้ ม.ต้น</title>
+    
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        display: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFDF7',
+                        sand: '#F5EFE0',
+                        gold: {
+                            300: '#FDE047',
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#CA8A04',
+                        },
+                        skyday: {
+                            100: '#E0F2FE',
+                            300: '#7DD3FC',
+                            500: '#0EA5E9',
+                            700: '#0369A1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFDF7;
+            color: #1E293B;
+        }
+
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #EAB308;
+            border: 3px solid #FFFFFF;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #CBD5E1;
+            border-radius: 999px;
+        }
+
+        .tab-btn {
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background-color: #0284C7;
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* Smooth fade transition between tabs */
+        .tab-content {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 1. HEADER SECTION -->
+    <header class="bg-gradient-to-r from-sky-600 via-sky-500 to-blue-600 text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-center md:text-left space-y-2">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs sm:text-sm font-display font-medium text-yellow-200">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>สื่อการเรียนรู้วิทยาศาสตร์ & สังคมศึกษา (ระดับชั้น ม.ต้น)</span>
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-tight">
+                        ไขปริศนา <span class="text-yellow-300">"พระธาตุไร้เงา"</span> จ.นครศรีธรรมราช
+                    </h1>
+                    <p class="text-sky-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        ทำไมองค์พระบรมธาตุเจดีย์สูงกว่า 55 เมตร ถึงไม่มีเงาทอดลงพื้นปีละ 2 ครั้ง? 
+                        มาทดลองหมุนดวงอาทิตย์ สำรวจแผนผังวัดโบราณ และเล่นเกมทายปัญหากันเลย!
+                    </p>
+                </div>
+
+                <!-- Quick Fact Pill -->
+                <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-4 text-center shrink-0 w-full md:w-auto">
+                    <div class="text-xs font-display text-sky-100">วันเกิดปรากฏการณ์ไร้เงา</div>
+                    <div class="font-display font-bold text-lg sm:text-xl text-yellow-300 mt-0.5">
+                        12 เมษายน & 31 สิงหาคม
+                    </div>
+                    <div class="text-xs text-sky-100 mt-0.5">เวลาประมาณ 12:15 น. (ละติจูด 8.4° N)</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3 MAIN NAVIGATION TABS -->
+    <div class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-amber-200/80 shadow-sm">
+        <div class="max-w-5xl mx-auto px-3 py-3">
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 font-display text-xs sm:text-base font-semibold">
+                <button onclick="switchTab('tab-sim')" id="btn-tab-sim" class="tab-btn active py-2.5 sm:py-3 px-2 sm:px-4 rounded-xl bg-white text-slate-700 border border-slate-200 flex items-center justify-center gap-2">
+                    <i data-lucide="sun" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i>
+                    <span>1. จำลองพระธาตุไร้เงา</span>
+                </button>
+                <button onclick="switchTab('tab-map')" id="btn-tab-map" class="tab-btn py-2.5 sm:py-3 px-2 sm:px-4 rounded-xl bg-white text-slate-700 border border-slate-200 flex items-center justify-center gap-2">
+                    <i data-lucide="compass" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i>
+                    <span>2. แผนผังวัดและทิศดาว</span>
+                </button>
+                <button onclick="switchTab('tab-quiz')" id="btn-tab-quiz" class="tab-btn py-2.5 sm:py-3 px-2 sm:px-4 rounded-xl bg-white text-slate-700 border border-slate-200 flex items-center justify-center gap-2">
+                    <i data-lucide="help-circle" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i>
+                    <span>3. เกมทายปัญหา 4 ข้อ</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: 2D INTERACTIVE SHADOW SIMULATION                   -->
+        <!-- ========================================================= -->
+        <section id="tab-sim" class="tab-content space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- 2D SVG Canvas (Left 7 cols) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl shadow-lg border border-amber-200/70 overflow-hidden">
+                    <!-- Top Status Bar -->
+                    <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-display">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 font-semibold">
+                                มุมเงยดวงอาทิตย์: <span id="sim-angle-text">90°</span>
+                            </span>
+                        </div>
+                        <div id="sim-status-badge" class="px-3 py-1 rounded-full bg-amber-400 text-slate-900 font-bold flex items-center gap-1.5 animate-pulse">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>✨ ไร้เงา! (ดวงอาทิตย์ตั้งฉาก)</span>
+                        </div>
+                    </div>
+
+                    <!-- 2D Interactive SVG Scene -->
+                    <div class="relative w-full aspect-[4/3] select-none">
+                        <svg id="pagoda-2d-svg" viewBox="0 0 600 450" class="w-full h-full">
+                            <defs>
+                                <!-- Sky Gradient -->
+                                <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop id="sky-top" offset="0%" stop-color="#0284C7"/>
+                                    <stop id="sky-bottom" offset="100%" stop-color="#BAE6FD"/>
+                                </linearGradient>
+                                <!-- Gold Spire Gradient -->
+                                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#FDE047"/>
+                                    <stop offset="50%" stop-color="#EAB308"/>
+                                    <stop offset="100%" stop-color="#CA8A04"/>
+                                </linearGradient>
+                                <!-- Sun Ray Gradient -->
+                                <linearGradient id="sunRayGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.5"/>
+                                    <stop offset="100%" stop-color="#FEF08A" stop-opacity="0.05"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Sky Background -->
+                            <rect x="0" y="0" width="600" height="350" fill="url(#skyGrad)"/>
+
+                            <!-- Decorative Soft Clouds -->
+                            <g fill="#FFFFFF" opacity="0.65">
+                                <circle cx="110" cy="85" r="18"/>
+                                <circle cx="130" cy="80" r="24"/>
+                                <circle cx="152" cy="87" r="16"/>
+                                <circle cx="460" cy="110" r="16"/>
+                                <circle cx="480" cy="105" r="22"/>
+                                <circle cx="502" cy="112" r="15"/>
+                            </g>
+
+                            <!-- Sun Arc Path Guide -->
+                            <path d="M 60 350 A 240 240 0 0 1 540 350" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.55"/>
+
+                            <!-- Light Beam Polygon (Dynamic) -->
+                            <polygon id="sun-beam" points="300,90 250,350 350,350" fill="url(#sunRayGrad)"/>
+
+                            <!-- Moving Sun Group -->
+                            <g id="sun-orb" transform="translate(300, 75)">
+                                <circle cx="0" cy="0" r="32" fill="#FEF08A" opacity="0.4"/>
+                                <circle cx="0" cy="0" r="20" fill="#FACC15" stroke="#FEF9C3" stroke-width="3"/>
+                            </g>
+
+                            <!-- Temple Sand Courtyard Ground -->
+                            <rect x="0" y="350" width="600" height="100" fill="#F3E8D2"/>
+                            <line x1="0" y1="350" x2="600" y2="350" stroke="#D6C5A3" stroke-width="2"/>
+
+                            <!-- Direction Labels on Ground -->
+                            <text x="25" y="432" fill="#78716C" font-size="13" font-weight="bold" font-family="Prompt">ทิศตะวันออก (เช้า)</text>
+                            <text x="575" y="432" fill="#78716C" font-size="13" font-weight="bold" text-anchor="end" font-family="Prompt">ทิศตะวันตก (เย็น)</text>
+
+                            <!-- DYNAMIC CAST SHADOW ON GROUND -->
+                            <ellipse id="ground-shadow" cx="300" cy="356" rx="58" ry="8" fill="#1E293B" opacity="0.45"/>
+
+                            <!-- PHRA BOROMMATHAT CHEDI (2D Vector Illustration) -->
+                            <g id="chedi-illustration">
+                                <!-- Outer Cloister Wall (วิหารคดซ้าย-ขวา) -->
+                                <rect x="95" y="322" width="65" height="28" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+                                <polygon points="90,322 127,306 165,322" fill="#DC2626"/>
+                                
+                                <rect x="440" y="322" width="65" height="28" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+                                <polygon points="435,322 472,306 510,322" fill="#DC2626"/>
+
+                                <!-- Square Base Level 1 (ฐานเขียงล่าง) -->
+                                <rect x="235" y="324" width="130" height="26" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                                <!-- Square Base Level 2 (ฐานเขียงบน) -->
+                                <rect x="250" y="302" width="100" height="22" rx="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+                                <!-- Lotus Base (บัวคว่ำ-บัวหงาย) -->
+                                <path d="M 258 302 L 265 286 L 335 286 L 342 302 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                                <!-- Bell Dome (องค์ระฆังคว่ำสีขาว) -->
+                                <path d="M 264 286 C 264 235, 336 235, 336 286 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                                <!-- Harmika (บัลลังก์สี่เหลี่ยม) -->
+                                <rect x="285" y="226" width="30" height="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+                                <!-- Golden Spire (ปล้องไฉนและยอดทองคำ) -->
+                                <polygon points="289,226 300,142 311,226" fill="url(#goldGrad)" stroke="#B45309" stroke-width="1"/>
+                                <!-- Tip Gem (เม็ดน้ำค้าง) -->
+                                <circle cx="300" cy="138" r="4" fill="#FEF08A" stroke="#CA8A04" stroke-width="1"/>
+                            </g>
+
+                            <!-- Zenith Vertical Dashed Line (Shown when sun is near 90°) -->
+                            <line id="zenith-guide" x1="300" y1="95" x2="300" y2="350" stroke="#EAB308" stroke-width="2" stroke-dasharray="5 5" opacity="0.9"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Controls & Explanation (Right 5 cols) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-lg border border-amber-200/70 space-y-5">
+                        <h2 class="font-display font-bold text-lg sm:text-xl text-slate-800 flex items-center gap-2">
+                            <i data-lucide="sliders-horizontal" class="w-5 h-5 text-sky-600"></i>
+                            <span>แผงควบคุมการทดลอง</span>
+                        </h2>
+
+                        <!-- Step 1: 3 Big Preset Buttons -->
+                        <div>
+                            <label class="block font-display text-sm font-semibold text-slate-600 mb-2">
+                                1. เลือกช่วงวันในรอบปี (กดปุ่มลัดได้เลย):
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-display text-xs sm:text-sm">
+                                <button onclick="setSimPreset('normal')" id="btn-day-normal" class="day-preset-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 font-semibold hover:border-sky-400 transition">
+                                    📅 วันปกติ<br><span class="text-[11px] font-normal text-slate-500">(มีเงาทอดยาว)</span>
+                                </button>
+                                <button onclick="setSimPreset('apr12')" id="btn-day-apr12" class="day-preset-btn py-2.5 px-3 rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-900 font-bold shadow-sm transition">
+                                    ✨ 12 เม.ย.<br><span class="text-[11px] font-normal text-amber-700">(ไร้เงา รอบ 1)</span>
+                                </button>
+                                <button onclick="setSimPreset('aug31')" id="btn-day-aug31" class="day-preset-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 font-semibold hover:border-amber-400 transition">
+                                    ✨ 31 ส.ค.<br><span class="text-[11px] font-normal text-slate-500">(ไร้เงา รอบ 2)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Season / Sun Peak Angle Slider -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+                            <div class="flex justify-between items-center mb-2 font-display text-sm">
+                                <span class="text-slate-600 font-medium">ช่วงฤดูกาล:</span>
+                                <span id="label-season" class="font-bold text-amber-600">12 เมษายน (ดวงอาทิตย์ตรงศีรษะ)</span>
+                            </div>
+                            <input type="range" id="slider-season" min="-25" max="25" step="1" value="0" class="w-full">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1 font-display">
+                                <span>ฤดูหนาว (เงาเฉียง)</span>
+                                <span>วันไร้เงา (ตรงศีรษะ)</span>
+                                <span>ฤดูร้อน (เงาเฉียง)</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Time of Day Slider -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+                            <div class="flex justify-between items-center mb-2 font-display text-sm">
+                                <span class="text-slate-600 font-medium">2. เลือกเวลาของวัน:</span>
+                                <span id="label-time" class="font-bold text-sky-600 text-base">12:15 น. (เที่ยงวัน)</span>
+                            </div>
+                            <input type="range" id="slider-time" min="8" max="16.5" step="0.25" value="12.25" class="w-full">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1 font-display">
+                                <span>08:00 น. (เช้า)</span>
+                                <span>12:15 น. (เที่ยง)</span>
+                                <span>16:30 น. (เย็น)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary Explanation Box -->
+                    <div id="sim-summary-box" class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center shrink-0 font-bold text-lg">
+                                💡
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-base text-amber-900" id="summary-title">
+                                    เกิดปรากฏการณ์ "พระธาตุไร้เงา"!
+                                </h3>
+                                <p class="text-sm text-amber-950/85 mt-1 leading-relaxed" id="summary-desc">
+                                    ดวงอาทิตย์ตั้งฉาก 90° เหนือยอดพระธาตุพอดี! แสงอาทิตย์ส่องตรงลงมาในแนวดิ่ง ทำให้เงาขององค์พระธาตุหดเข้าไปตกอยู่ใต้ฐานเจดีย์ ไม่ยื่นออกมาบนพื้นลานทราย
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: 2D TEMPLE MAP & STAR ALIGNMENT                     -->
+        <!-- ========================================================= -->
+        <section id="tab-map" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border border-amber-200/70">
+                <div class="text-center max-w-2xl mx-auto mb-6">
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-800">
+                        แผนผังวัดพระมหาธาตุฯ กับภูมิปัญญาดาราศาสตร์โบราณ
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1">
+                        กดปุ่มด้านล่างทีละปุ่ม เพื่อดูว่าคนโบราณวางผังวัดให้สัมพันธ์กับทิศ ดวงอาทิตย์ และดวงดาวอย่างไร
+                    </p>
+                </div>
+
+                <!-- 3 Layer Toggle Buttons (One active at a time so it's never messy) -->
+                <div class="flex flex-wrap justify-center gap-2.5 sm:gap-4 mb-6 font-display text-xs sm:text-sm">
+                    <button onclick="setMapMode('compass')" id="map-btn-compass" class="map-mode-btn px-4 py-2.5 rounded-xl bg-sky-600 text-white font-semibold shadow-md flex items-center gap-2 transition">
+                        <i data-lucide="compass" class="w-4 h-4"></i>
+                        <span>1. ดูทิศหลัก (N-S-E-W)</span>
+                    </button>
+                    <button onclick="setMapMode('sun')" id="map-btn-sun" class="map-mode-btn px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-amber-100 font-semibold border border-slate-200 flex items-center gap-2 transition">
+                        <i data-lucide="sunrise" class="w-4 h-4 text-amber-600"></i>
+                        <span>2. ดูแนวรับแสงอาทิตย์</span>
+                    </button>
+                    <button onclick="setMapMode('stars')" id="map-btn-stars" class="map-mode-btn px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-indigo-100 font-semibold border border-slate-200 flex items-center gap-2 transition">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-indigo-600"></i>
+                        <span>3. ดูดาวฤกษ์นำทาง (ดาวลูกไก่)</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- Clean 2D Top-Down SVG Blueprint (Left 7 cols) -->
+                    <div class="lg:col-span-7">
+                        <div class="w-full max-w-[520px] mx-auto aspect-square rounded-2xl overflow-hidden border-2 border-slate-200 shadow-inner relative">
+                            <svg id="blueprint-2d-svg" viewBox="0 0 500 500" class="w-full h-full select-none">
+                                <!-- Background changes slightly when viewing Stars -->
+                                <rect id="map-bg" x="0" y="0" width="500" height="500" fill="#F8FAFC" class="transition-colors duration-500"/>
+
+                                <!-- Soft Grid -->
+                                <g stroke="#CBD5E1" stroke-width="0.6" opacity="0.5">
+                                    <line x1="250" y1="0" x2="250" y2="500"/>
+                                    <line x1="0" y1="250" x2="500" y2="250"/>
+                                    <circle cx="250" cy="250" r="190" fill="none" stroke-dasharray="4 4"/>
+                                </g>
+
+                                <!-- TEMPLE BUILDINGS (Rotated ~6.5 degrees along ancient sand dune ridge) -->
+                                <g transform="rotate(-6.5 250 250)">
+                                    <!-- Outer Temple Wall (กำแพงแก้วชั้นนอก) -->
+                                    <rect x="95" y="155" width="310" height="190" rx="8" fill="#FEF9C3" stroke="#D97706" stroke-width="2.5"/>
+                                    <text x="110" y="173" fill="#B45309" font-size="11" font-weight="bold" font-family="Prompt">กำแพงแก้วรอบเขตพุทธาวาส</text>
+
+                                    <!-- Viharn Luang (วิหารหลวง - East) -->
+                                    <rect x="305" y="210" width="80" height="80" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+                                    <text x="345" y="254" fill="#1E40AF" font-size="12" font-weight="bold" text-anchor="middle" font-family="Prompt">วิหารหลวง</text>
+
+                                    <!-- Viharn Thap Kaset / Cloister (วิหารทับเกษตร / วิหารคด) -->
+                                    <rect x="165" y="185" width="120" height="130" rx="6" fill="none" stroke="#EAB308" stroke-width="8"/>
+                                    <rect x="165" y="185" width="120" height="130" rx="6" fill="#FFFBEB" stroke="#CA8A04" stroke-width="1.5"/>
+                                    <text x="225" y="201" fill="#92400E" font-size="10" font-weight="bold" text-anchor="middle" font-family="Prompt">วิหารทับเกษตร (วิหารคด)</text>
+
+                                    <!-- Main Chedi (องค์พระบรมธาตุเจดีย์) -->
+                                    <rect x="197" y="222" width="56" height="56" rx="4" fill="#FDE047" stroke="#B45309" stroke-width="2"/>
+                                    <circle cx="225" cy="250" r="20" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
+                                    <circle cx="225" cy="250" r="6" fill="#FFFFFF"/>
+                                    <text x="225" y="293" fill="#78350F" font-size="11" font-weight="bold" text-anchor="middle" font-family="Prompt">องค์พระธาตุ</text>
+
+                                    <!-- Temple Axis Line -->
+                                    <line x1="80" y1="250" x2="420" y2="250" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="5 3"/>
+                                </g>
+
+                                <!-- OVERLAY 1: COMPASS & CARDINAL DIRECTIONS -->
+                                <g id="overlay-compass">
+                                    <!-- True North-South-East-West Markers -->
+                                    <g font-family="Prompt" font-weight="bold" font-size="14">
+                                        <circle cx="250" cy="28" r="18" fill="#EF4444"/>
+                                        <text x="250" y="33" fill="#FFFFFF" text-anchor="middle">N</text>
+                                        <text x="250" y="58" fill="#EF4444" font-size="11" text-anchor="middle">ทิศเหนือ</text>
+
+                                        <circle cx="250" cy="472" r="16" fill="#64748B"/>
+                                        <text x="250" y="477" fill="#FFFFFF" text-anchor="middle">S</text>
+
+                                        <circle cx="472" cy="250" r="16" fill="#0284C7"/>
+                                        <text x="472" y="255" fill="#FFFFFF" text-anchor="middle">E</text>
+                                        <text x="440" y="275" fill="#0284C7" font-size="11" text-anchor="middle">ตะวันออก</text>
+
+                                        <circle cx="28" cy="250" r="16" fill="#64748B"/>
+                                        <text x="28" y="255" fill="#FFFFFF" text-anchor="middle">W</text>
+                                    </g>
+                                    <!-- Angle callout -->
+                                    <path d="M 410 250 A 160 160 0 0 0 408 232" fill="none" stroke="#0284C7" stroke-width="2.5"/>
+                                    <rect x="335" y="195" width="135" height="26" rx="6" fill="#0284C7"/>
+                                    <text x="402" y="212" fill="#FFFFFF" font-size="11" font-weight="bold" text-anchor="middle" font-family="Prompt">วัดเอียงรับสันทราย ~6.5°</text>
+                                </g>
+
+                                <!-- OVERLAY 2: SUN PATH ALIGNMENT (Hidden initially) -->
+                                <g id="overlay-sun" class="hidden">
+                                    <!-- Sunrise in April / August (Azimuth ~81.5°) -->
+                                    <line x1="250" y1="250" x2="455" y2="220" stroke="#F59E0B" stroke-width="3" stroke-dasharray="6 4"/>
+                                    <circle cx="455" cy="220" r="16" fill="#FACC15" stroke="#EA580C" stroke-width="2.5"/>
+                                    <text x="445" y="195" fill="#B45309" font-size="12" font-weight="bold" text-anchor="end" font-family="Prompt">☀️ ดวงอาทิตย์ขึ้นวันไร้เงา</text>
+                                    <text x="445" y="209" fill="#D97706" font-size="10" text-anchor="end" font-family="Prompt">(ส่องตรงหน้าวิหารหลวงพอดี!)</text>
+
+                                    <!-- Sunset in April / August -->
+                                    <line x1="250" y1="250" x2="45" y2="280" stroke="#FB923C" stroke-width="2.5" stroke-dasharray="6 4"/>
+                                    <circle cx="45" cy="280" r="13" fill="#FB923C"/>
+                                    <text x="55" y="308" fill="#C2410C" font-size="11" font-weight="bold" font-family="Prompt">🌅 ดวงอาทิตย์ตก</text>
+                                </g>
+
+                                <!-- OVERLAY 3: PLEIADES STAR / NAKSHATRA (Hidden initially) -->
+                                <g id="overlay-stars" class="hidden">
+                                    <!-- Sightline to Krittika (Pleiades) -->
+                                    <line x1="250" y1="250" x2="435" y2="125" stroke="#A855F7" stroke-width="2.5" stroke-dasharray="5 5"/>
+                                    
+                                    <!-- Pleiades Star Cluster (ดาวลูกไก่ 7 ดวง) -->
+                                    <g transform="translate(435, 125)">
+                                        <circle cx="0" cy="0" r="26" fill="#9333EA" opacity="0.25"/>
+                                        <circle cx="0" cy="0" r="4" fill="#FEF08A"/>
+                                        <circle cx="10" cy="-6" r="3" fill="#FFFFFF"/>
+                                        <circle cx="-9" cy="-7" r="3" fill="#FFFFFF"/>
+                                        <circle cx="8" cy="8" r="3.5" fill="#FEF08A"/>
+                                        <circle cx="-7" cy="7" r="2.5" fill="#FFFFFF"/>
+                                        <circle cx="16" cy="2" r="2.5" fill="#FFFFFF"/>
+                                        <circle cx="-2" cy="-14" r="2.5" fill="#FFFFFF"/>
+                                    </g>
+                                    <text x="415" y="88" fill="#FDE047" font-size="13" font-weight="bold" text-anchor="end" font-family="Prompt">✨ กลุ่มดาวลูกไก่ (ดาวกฤตติกา)</text>
+                                    <text x="415" y="104" fill="#E9D5FF" font-size="11" text-anchor="end" font-family="Prompt">แนวเล็งทิศตะวันออกเฉียงเหนือ</text>
+
+                                    <!-- North Star Reference -->
+                                    <line x1="250" y1="250" x2="250" y2="40" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="3 3"/>
+                                    <circle cx="250" cy="35" r="5" fill="#38BDF8"/>
+                                    <text x="262" y="40" fill="#7DD3FC" font-size="11" font-weight="bold" font-family="Prompt">ดาวเหนือ (บอกทิศอุดร)</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Explanation Card for Selected Map Mode (Right 5 cols) -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div id="map-info-card" class="bg-sky-50 border-2 border-sky-200 rounded-3xl p-6 space-y-3">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-600 text-white text-xs font-display font-semibold" id="map-card-badge">
+                                หัวข้อที่ 1 : ทิศทางและภูมิประเทศ
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-slate-800" id="map-card-title">
+                                ทำไมตัววัดถึงวางเอียงเล็กน้อย (~6.5°)?
+                            </h3>
+                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed" id="map-card-desc">
+                                วัดพระมหาธาตุฯ หันหน้าไปทาง <strong>ทิศตะวันออกเฉียงเหนือเล็กน้อย</strong> เพราะสร้างอยู่บนแนวสันทรายโบราณของเมืองนครศรีธรรมราชที่ทอดตัวในแนวเหนือ-ใต้ การวางผังแบบนี้ทำให้น้ำไม่ท่วมขังและรับลมทะเลได้ดี
+                            </p>
+                        </div>
+
+                        <!-- Quick Legend Box -->
+                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2 text-xs sm:text-sm">
+                            <div class="font-display font-bold text-slate-700">📌 ส่วนประกอบสำคัญในแผนผัง:</div>
+                            <div class="flex items-center gap-2 text-slate-600">
+                                <span class="w-3.5 h-3.5 rounded-full bg-amber-500 inline-block shrink-0"></span>
+                                <span><strong>องค์พระบรมธาตุเจดีย์:</strong> ศูนย์กลางวัด เปรียบเสมือนเขาพระสุเมรุ</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-slate-600">
+                                <span class="w-3.5 h-3.5 rounded bg-blue-200 border border-blue-600 inline-block shrink-0"></span>
+                                <span><strong>วิหารหลวง:</strong> อาคารใหญ่ด้านทิศตะวันออกสำหรับทำพิธีสำคัญ</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-slate-600">
+                                <span class="w-3.5 h-3.5 rounded bg-amber-100 border-2 border-amber-500 inline-block shrink-0"></span>
+                                <span><strong>วิหารทับเกษตร:</strong> ระเบียงคดรอบองค์พระธาตุ เป็นขอบเขตของเงาในวันไร้เงา</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: FUN 4-QUESTION QUIZ FOR MIDDLE SCHOOL STUDENTS     -->
+        <!-- ========================================================= -->
+        <section id="tab-quiz" class="tab-content hidden">
+            <div class="max-w-2xl mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-amber-200/70">
+                
+                <!-- Quiz Header & Progress -->
+                <div class="flex items-center justify-between mb-4 font-display">
+                    <span id="quiz-step-label" class="text-sm font-bold text-sky-600 bg-sky-50 px-3 py-1 rounded-full">
+                        ข้อที่ 1 / 4
+                    </span>
+                    <span id="quiz-score-label" class="text-sm font-bold text-amber-600 bg-amber-50 px-3 py-1 rounded-full">
+                        คะแนน: 0
+                    </span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-6">
+                    <div id="quiz-bar" class="h-full bg-sky-500 transition-all duration-300" style="width: 25%"></div>
+                </div>
+
+                <!-- Active Question View -->
+                <div id="quiz-play-area">
+                    <h2 id="quiz-q-text" class="font-display text-lg sm:text-xl font-bold text-slate-800 leading-relaxed mb-5">
+                        กำลังโหลดคำถาม...
+                    </h2>
+
+                    <div id="quiz-choices" class="space-y-3">
+                        <!-- Choices injected via JS -->
+                    </div>
+
+                    <!-- Instant Friendly Feedback -->
+                    <div id="quiz-feedback-box" class="hidden mt-5 p-4 rounded-2xl border-2 text-sm sm:text-base leading-relaxed">
+                        <div id="quiz-fb-header" class="font-display font-bold text-base mb-1"></div>
+                        <p id="quiz-fb-body" class="text-slate-700"></p>
+                    </div>
+
+                    <!-- Next Button -->
+                    <div class="mt-6 flex justify-end">
+                        <button id="quiz-next-btn" onclick="handleNextQuiz()" class="hidden px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-display font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+                            <span>ข้อต่อไป</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Final Score View -->
+                <div id="quiz-end-area" class="hidden text-center py-6 space-y-5">
+                    <div class="text-6xl" id="quiz-end-emoji">🏆</div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">
+                        เก่งมาก! ทำแบบทดสอบครบแล้ว
+                    </h2>
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 max-w-xs mx-auto">
+                        <div class="text-sm font-display text-amber-800">คะแนนรวมของคุณคือ</div>
+                        <div id="quiz-final-score" class="font-display text-4xl font-bold text-amber-600 my-1">4 / 4</div>
+                        <div id="quiz-final-msg" class="text-xs sm:text-sm font-medium text-slate-700">สุดยอดนักดาราศาสตร์รุ่นเยาว์!</div>
+                    </div>
+                    <button onclick="resetQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-display font-bold text-sm sm:text-base shadow-md transition inline-flex items-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>เล่นใหม่อีกครั้ง</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SIMPLE FOOTER -->
+    <footer class="bg-sand/60 border-t border-amber-200/60 py-4 text-center text-xs sm:text-sm text-slate-500 font-display">
+        สื่อการเรียนรู้เรื่อง "พระธาตุไร้เงา" วัดพระมหาธาตุวรมหาวิหาร จ.นครศรีธรรมราช • ระดับชั้นมัธยมศึกษาตอนต้น
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // ==========================================
+        // 1. TAB SWITCHING LOGIC
+        // ==========================================
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Show target content
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Reset all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            // Highlight active button
+            document.getElementById('btn-' + tabId).classList.add('active');
+        }
+
+        // ==========================================
+        // 2. TAB 1: 2D SHADOW SIMULATION LOGIC
+        // ==========================================
+        const sliderSeason = document.getElementById('slider-season');
+        const sliderTime = document.getElementById('slider-time');
+        const labelSeason = document.getElementById('label-season');
+        const labelTime = document.getElementById('label-time');
+        const simAngleText = document.getElementById('sim-angle-text');
+        const simStatusBadge = document.getElementById('sim-status-badge');
+        const summaryTitle = document.getElementById('summary-title');
+        const summaryDesc = document.getElementById('summary-desc');
+        const summaryBox = document.getElementById('sim-summary-box');
+
+        // SVG Elements
+        const sunOrb = document.getElementById('sun-orb');
+        const sunBeam = document.getElementById('sun-beam');
+        const groundShadow = document.getElementById('ground-shadow');
+        const zenithGuide = document.getElementById('zenith-guide');
+        const skyTop = document.getElementById('sky-top');
+        const skyBottom = document.getElementById('sky-bottom');
+
+        function update2DSimulation() {
+            const seasonOffset = parseInt(sliderSeason.value); // -25 to +25 (0 = Zenith day)
+            const timeVal = parseFloat(sliderTime.value);      // 8.0 to 16.5 (12.25 = Solar noon)
+
+            // Format Time Text
+            const hrs = Math.floor(timeVal);
+            const mins = Math.round((timeVal - hrs) * 60);
+            const timeStr = `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')} น.`;
+            labelTime.textContent = timeVal === 12.25 ? `${timeStr} (เที่ยงวัน)` : timeStr;
+
+            // Calculate Sun Position on 2D Arc
+            // Solar noon is at 12.25 (center X = 300)
+            const timeDiff = timeVal - 12.25; // -4.25 (morning/left) to +4.25 (evening/right)
+            const normalizedTime = timeDiff / 4.25; // -1 to +1
+
+            // Sun X moves from 75 (East/Left) to 525 (West/Right)
+            const sunX = 300 + (normalizedTime * 225);
+
+            // Sun Y height: highest at noon (Y = 75 + season shift), lower in morning/evening
+            const seasonDrop = Math.abs(seasonOffset) * 2.2;
+            const arcDrop = Math.pow(normalizedTime, 2) * 195;
+            const sunY = Math.min(315, 75 + seasonDrop + arcDrop);
+
+            // Move Sun Orb
+            sunOrb.setAttribute('transform', `translate(${sunX}, ${sunY})`);
+
+            // Calculate Elevation Angle (0° to 90°)
+            const dx = 300 - sunX;
+            const dy = 350 - sunY;
+            const angleRad = Math.atan2(dy, Math.abs(dx));
+            let angleDeg = Math.round((angleRad * 180) / Math.PI);
+            // Adjust peak angle based on seasonOffset when near noon
+            if (Math.abs(timeDiff) < 0.2) {
+                angleDeg = Math.max(60, 90 - Math.abs(seasonOffset));
+            }
+            simAngleText.textContent = `${angleDeg}°`;
+
+            // Update Light Beam Polygon
+            sunBeam.setAttribute('points', `${sunX},${sunY} 235,350 365,350`);
+
+            // Calculate Ground Shadow Position & Width
+            // Base width of chedi is from x=235 to x=365 (radius = 65)
+            const shadowShift = (300 - sunX) * 0.72 + (seasonOffset * 1.4);
+            const shadowCenterX = 300 + shadowShift;
+            const shadowStretch = 58 + Math.abs(shadowShift) * 0.65;
+
+            groundShadow.setAttribute('cx', shadowCenterX);
+            groundShadow.setAttribute('rx', shadowStretch);
+
+            // Check if "Shadowless" (Zenithal Sun condition)
+            const isShadowless = Math.abs(seasonOffset) <= 2 && Math.abs(timeDiff) <= 0.25;
+
+            // Sky color warmth in morning/evening
+            if (Math.abs(normalizedTime) > 0.75) {
+                skyTop.setAttribute('stop-color', '#0369A1');
+                skyBottom.setAttribute('stop-color', '#FDE68A');
+            } else {
+                skyTop.setAttribute('stop-color', '#0284C7');
+                skyBottom.setAttribute('stop-color', '#BAE6FD');
+            }
+
+            if (isShadowless) {
+                // Highlight Shadowless State
+                zenithGuide.setAttribute('opacity', '0.95');
+                simStatusBadge.className = "px-3 py-1 rounded-full bg-amber-400 text-slate-900 font-bold flex items-center gap-1.5 animate-pulse";
+                simStatusBadge.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i><span>✨ ไร้เงา! (ดวงอาทิตย์ตั้งฉาก)</span>`;
+                
+                summaryBox.className = "bg-amber-50 border-2 border-amber-400 rounded-3xl p-5 shadow-sm";
+                summaryTitle.className = "font-display font-bold text-base text-amber-900";
+                summaryTitle.textContent = '✨ เกิดปรากฏการณ์ "พระธาตุไร้เงา"!';
+                summaryDesc.textContent = 'ดวงอาทิตย์อยู่ตรงศีรษะ (มุมเงย ~90°) แสงส่องลงมาในแนวดิ่งพอดี ทำให้เงาของยอดพระธาตุหดหายเข้าไปในฐานเจดีย์ ไม่ทอดเงาลงบนพื้นลานทราย!';
+            } else {
+                zenithGuide.setAttribute('opacity', '0');
+                simStatusBadge.className = "px-3 py-1 rounded-full bg-slate-200 text-slate-700 font-semibold flex items-center gap-1.5";
+                simStatusBadge.innerHTML = `<i data-lucide="sun" class="w-4 h-4 text-amber-500"></i><span>มีเงาทอดลงบนลานวัด</span>`;
+
+                summaryBox.className = "bg-sky-50 border-2 border-sky-200 rounded-3xl p-5 shadow-sm";
+                summaryTitle.className = "font-display font-bold text-base text-sky-900";
+
+                if (timeDiff < -0.25) {
+                    summaryTitle.textContent = '🌤️ ช่วงเช้า : เงาทอดไปทางทิศตะวันตก';
+                    summaryDesc.textContent = 'ดวงอาทิตย์อยู่ทางทิศตะวันออกและทำมุมเฉียง แสงอาทิตย์จึงส่องให้องค์พระธาตุทอดเงายาวไปทางด้านขวา (ทิศตะวันตก)';
+                } else if (timeDiff > 0.25) {
+                    summaryTitle.textContent = '🌇 ช่วงบ่าย-เย็น : เงาทอดไปทางทิศตะวันออก';
+                    summaryDesc.textContent = 'ดวงอาทิตย์คล้อยไปทางทิศตะวันตก แสงอาทิตย์จึงส่องให้องค์พระธาตุทอดเงายาวกลับมาทางด้านซ้าย (ทิศตะวันออก)';
+                } else {
+                    summaryTitle.textContent = '📅 วันปกติช่วงเที่ยง : ดวงอาทิตย์ไม่ตั้งฉาก';
+                    summaryDesc.textContent = 'แม้จะเป็นเวลาเที่ยงวัน แต่ในฤดูกาลนี้ดวงอาทิตย์โคจรเฉียงไปทางทิศเหนือหรือทิศใต้ จึงยังคงเกิดเงายื่นพ้นฐานพระธาตุออกมาเล็กน้อย';
+                }
+            }
+            lucide.createIcons();
+        }
+
+        function setSimPreset(type) {
+            // Update button highlight styles
+            document.querySelectorAll('.day-preset-btn').forEach(b => {
+                b.className = "day-preset-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 font-semibold hover:border-sky-400 transition";
+            });
+
+            const activeBtn = document.getElementById('btn-day-' + type);
+            if (type === 'normal') {
+                activeBtn.className = "day-preset-btn py-2.5 px-3 rounded-xl border-2 border-sky-500 bg-sky-50 text-sky-900 font-bold shadow-sm transition";
+                sliderSeason.value = -20;
+                sliderTime.value = 10.0;
+                labelSeason.textContent = "วันปกติ (ช่วงฤดูหนาว)";
+            } else if (type === 'apr12') {
+                activeBtn.className = "day-preset-btn py-2.5 px-3 rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-900 font-bold shadow-sm transition";
+                sliderSeason.value = 0;
+                sliderTime.value = 12.25;
+                labelSeason.textContent = "12 เมษายน (ดวงอาทิตย์ตรงศีรษะ)";
+            } else if (type === 'aug31') {
+                activeBtn.className = "day-preset-btn py-2.5 px-3 rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-900 font-bold shadow-sm transition";
+                sliderSeason.value = 0;
+                sliderTime.value = 12.25;
+                labelSeason.textContent = "31 สิงหาคม (ดวงอาทิตย์ตรงศีรษะ)";
+            }
+            update2DSimulation();
+        }
+
+        sliderSeason.addEventListener('input', () => {
+            const val = parseInt(sliderSeason.value);
+            if (Math.abs(val) <= 2) labelSeason.textContent = "ช่วงวันไร้เงา (เม.ย. / ส.ค.)";
+            else if (val < 0) labelSeason.textContent = "ช่วงปลายปี-ต้นปี (ดวงอาทิตย์อ้อมใต้)";
+            else labelSeason.textContent = "ช่วงกลางปี (ดวงอาทิตย์อ้อมเหนือ)";
+            update2DSimulation();
+        });
+
+        sliderTime.addEventListener('input', update2DSimulation);
+
+        // ==========================================
+        // 3. TAB 2: 2D MAP & STAR ALIGNMENT LOGIC
+        // ==========================================
+        const mapModesData = {
+            compass: {
+                bg: '#F8FAFC',
+                cardClass: 'bg-sky-50 border-2 border-sky-200 rounded-3xl p-6 space-y-3',
+                badgeClass: 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-600 text-white text-xs font-display font-semibold',
+                badgeText: 'หัวข้อที่ 1 : ทิศทางและภูมิประเทศ',
+                title: 'ทำไมตัววัดถึงวางเอียงเล็กน้อย (~6.5°)?',
+                desc: 'วัดพระมหาธาตุฯ หันหน้าไปทาง <strong>ทิศตะวันออกเฉียงเหนือเล็กน้อย</strong> เพราะสร้างอยู่บนแนวสันทรายโบราณของเมืองนครศรีธรรมราชที่ทอดตัวในแนวเหนือ-ใต้ การวางผังแบบนี้ทำให้น้ำไม่ท่วมขังและรับลมทะเลได้ดี'
+            },
+            sun: {
+                bg: '#FFFBEB',
+                cardClass: 'bg-amber-50 border-2 border-amber-300 rounded-3xl p-6 space-y-3',
+                badgeClass: 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500 text-slate-900 text-xs font-display font-semibold',
+                badgeText: 'หัวข้อที่ 2 : แนวรับแสงอาทิตย์',
+                title: 'แสงอาทิตย์ยามเช้าส่องตรงหน้าวิหารหลวง!',
+                desc: 'ในช่วงเดือนเมษายนและสิงหาคม (วันพระธาตุไร้เงา) ดวงอาทิตย์จะขึ้นทาง <strong>ทิศตะวันออกเฉียงเหนือ (มุม ~81.5°)</strong> ซึ่งตรงกับด้านหน้าของวิหารหลวงและองค์พระธาตุพอดิบพอดี แสงแรกของวันจึงสาดส่องเข้าสู่แกนกลางวัดอย่างสวยงาม'
+            },
+            stars: {
+                bg: '#1E1B4B',
+                cardClass: 'bg-indigo-50 border-2 border-indigo-300 rounded-3xl p-6 space-y-3',
+                badgeClass: 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-display font-semibold',
+                badgeText: 'หัวข้อที่ 3 : ดาราศาสตร์โบราณ & นักษัตร',
+                title: 'แนวเล็ง "กลุ่มดาวลูกไก่" (ดาวกฤตติกา)',
+                desc: 'คนโบราณใช้การขึ้น-ตกของ <strong>กลุ่มดาวลูกไก่ (Pleiades)</strong> ทางทิศตะวันออกเฉียงเหนือเป็นปฏิทินบอกฤดูกาลและกำหนดฤกษ์สร้างเมือง นอกจากนี้ตราประจำจังหวัดนครศรีธรรมราชยังเป็นรูปพระธาตุล้อมด้วย <strong>12 นักษัตร</strong> สื่อถึงความผูกพันกับดวงดาวบนท้องฟ้า'
+            }
+        };
+
+        function setMapMode(mode) {
+            // Toggle SVG Overlays
+            document.getElementById('overlay-compass').classList.toggle('hidden', mode !== 'compass');
+            document.getElementById('overlay-sun').classList.toggle('hidden', mode !== 'sun');
+            document.getElementById('overlay-stars').classList.toggle('hidden', mode !== 'stars');
+
+            // Update SVG Background
+            const data = mapModesData[mode];
+            document.getElementById('map-bg').setAttribute('fill', data.bg);
+
+            // Update Card Info
+            const card = document.getElementById('map-info-card');
+            const badge = document.getElementById('map-card-badge');
+            card.className = data.cardClass;
+            badge.className = data.badgeClass;
+            badge.textContent = data.badgeText;
+            document.getElementById('map-card-title').textContent = data.title;
+            document.getElementById('map-card-desc').innerHTML = data.desc;
+
+            // Update Mode Buttons Style
+            document.querySelectorAll('.map-mode-btn').forEach(btn => {
+                btn.className = "map-mode-btn px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold border border-slate-200 flex items-center gap-2 transition";
+            });
+            const activeBtn = document.getElementById('map-btn-' + mode);
+            if (mode === 'compass') {
+                activeBtn.className = "map-mode-btn px-4 py-2.5 rounded-xl bg-sky-600 text-white font-semibold shadow-md flex items-center gap-2 transition";
+            } else if (mode === 'sun') {
+                activeBtn.className = "map-mode-btn px-4 py-2.5 rounded-xl bg-amber-500 text-slate-900 font-semibold shadow-md flex items-center gap-2 transition";
+            } else if (mode === 'stars') {
+                activeBtn.className = "map-mode-btn px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold shadow-md flex items-center gap-2 transition";
+            }
+        }
+
+        // ==========================================
+        // 4. TAB 3: 4-QUESTION INTERACTIVE QUIZ
+        // ==========================================
+        const quizData = [
+            {
+                q: "1. ทำไมที่ จ.นครศรีธรรมราช จึงเกิดปรากฏการณ์ 'พระธาตุไร้เงา' ได้?",
+                choices: [
+                    "เพราะยอดพระธาตุทำจากทองคำแท้ที่ดูดกลืนแสงอาทิตย์ได้",
+                    "เพราะนครศรีธรรมราชตั้งอยู่ในเขตร้อน (ละติจูด ~8.4° เหนือ) ดวงอาทิตย์จึงโคจรมาตั้งฉากตรงศีรษะได้ปีละ 2 ครั้ง",
+                    "เพราะมีเมฆบังดวงอาทิตย์ตลอดช่วงเวลาเที่ยงวัน",
+                    "เพราะเงาของวิหารหลวงบังเงาของพระธาตุเอาไว้ทั้งหมด"
+                ],
+                answer: 1,
+                feedback: "ถูกต้องเลย! พื้นที่ที่อยู่ในเขตร้อน (ระหว่างละติจูด 23.5° เหนือ ถึง 23.5° ใต้) ดวงอาทิตย์จะโคจรมาตั้งฉาก 90° เหนือศีรษะได้ปีละ 2 ครั้ง ทำให้วัตถุต่างๆ ไม่ทอดเงาออกไปด้านข้าง"
+            },
+            {
+                q: "2. ปรากฏการณ์ 'พระธาตุไร้เงา' ที่วัดพระมหาธาตุวรมหาวิหาร เกิดขึ้นในวันที่เท่าใดของทุกปี?",
+                choices: [
+                    "1 มกราคม และ 31 ธันวาคม",
+                    "14 กุมภาพันธ์ และ 25 ธันวาคม",
+                    "12 เมษายน และ 31 สิงหาคม",
+                    "5 พฤษภาคม และ 10 ตุลาคม"
+                ],
+                answer: 2,
+                feedback: "เก่งมาก! ดวงอาทิตย์จะโคจรมาตั้งฉากเหนือองค์พระบรมธาตุเจดีย์ในวันที่ 12 เมษายน (ช่วงก่อนสงกรานต์) และวันที่ 31 สิงหาคม เวลาประมาณ 12:15 น."
+            },
+            {
+                q: "3. ในเวลาเกิดพระธาตุไร้เงา เงาขององค์พระธาตุหายไปอยู่ที่ไหน?",
+                choices: [
+                    "เงาหดสั้นลงจนตกอยู่ใต้ฐานเจดีย์ของตัวเองพอดี",
+                    "เงาลอยขึ้นไปบนท้องฟ้า",
+                    "เงาทอดยาวไปตกในทะเลอ่าวไทย",
+                    "แสงอาทิตย์ทะลุผ่านองค์พระธาตุไปได้โดยไม่เกิดเงา"
+                ],
+                answer: 0,
+                feedback: "ใช่แล้ว! เมื่อแสงอาทิตย์ส่องลงมาตรงๆ ในแนวดิ่ง เงาของยอดพระธาตุจะตกลงตรงกลางฐานเจดีย์ทรงลังกาที่มีขนาดกว้างกว่ายอด ทำให้มองไม่เห็นเงายื่นออกมาบนพื้นลานวัด"
+            },
+            {
+                q: "4. คนโบราณใช้กลุ่มดาวฤกษ์ใดเป็นปฏิทินสังเกตฤดูกาล และสัมพันธ์กับแนววางผังวัดทางทิศตะวันออกเฉียงเหนือ?",
+                choices: [
+                    "กลุ่มดาวหมีใหญ่ (ดาวจระเข้)",
+                    "กลุ่มดาวลูกไก่ (ดาวกฤตติกา)",
+                    "กลุ่มดาวนายพราน (ดาวเต่า)",
+                    "กลุ่มดาวแมงป่อง"
+                ],
+                answer: 1,
+                feedback: "ยอดเยี่ยม! กลุ่มดาวลูกไก่ (Pleiades หรือ ดาวกฤตติกา) เป็นกลุ่มดาวสำคัญที่คนไทยและอารยธรรมโบราณใช้สังเกตการเปลี่ยนฤดูกาลและคำนวณปฏิทินจันทรคติ"
+            }
+        ];
+
+        let qIndex = 0;
+        let qScore = 0;
+        let qAnswered = false;
+
+        function renderQuiz() {
+            qAnswered = false;
+            const current = quizData[qIndex];
+
+            document.getElementById('quiz-step-label').textContent = `ข้อที่ ${qIndex + 1} / ${quizData.length}`;
+            document.getElementById('quiz-bar').style.width = `${((qIndex + 1) / quizData.length) * 100}%`;
+            document.getElementById('quiz-q-text').textContent = current.q;
+
+            const choicesDiv = document.getElementById('quiz-choices');
+            choicesDiv.innerHTML = '';
+
+            const letters = ['ก', 'ข', 'ค', 'ง'];
+            current.choices.forEach((choiceText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-sky-50 hover:border-sky-300 text-slate-700 font-medium text-sm sm:text-base transition flex items-start gap-3";
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-full bg-white border border-slate-300 text-slate-700 font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[idx]}</span>
+                    <span>${choiceText}</span>
+                `;
+                btn.onclick = () => checkQuizAnswer(idx, btn);
+                choicesDiv.appendChild(btn);
+            });
+
+            document.getElementById('quiz-feedback-box').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+        }
+
+        function checkQuizAnswer(chosenIdx, btnEl) {
+            if (qAnswered) return;
+            qAnswered = true;
+
+            const current = quizData[qIndex];
+            const allButtons = document.getElementById('quiz-choices').children;
+            const fbBox = document.getElementById('quiz-feedback-box');
+            const fbHeader = document.getElementById('quiz-fb-header');
+            const fbBody = document.getElementById('quiz-fb-body');
+
+            // Highlight correct button & disable all
+            for (let i = 0; i < allButtons.length; i++) {
+                allButtons[i].disabled = true;
+                allButtons[i].classList.remove('hover:bg-sky-50', 'hover:border-sky-300');
+                if (i === current.answer) {
+                    allButtons[i].className = "w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold text-sm sm:text-base flex items-start gap-3";
+                }
+            }
+
+            if (chosenIdx === current.answer) {
+                qScore++;
+                document.getElementById('quiz-score-label').textContent = `คะแนน: ${qScore}`;
+                fbBox.className = "mt-5 p-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50/70 text-sm sm:text-base leading-relaxed";
+                fbHeader.className = "font-display font-bold text-base mb-1 text-emerald-700";
+                fbHeader.textContent = "🎉 ถูกต้องนะครับ!";
+            } else {
+                btnEl.className = "w-full text-left p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 text-rose-900 font-medium text-sm sm:text-base flex items-start gap-3";
+                fbBox.className = "mt-5 p-4 rounded-2xl border-2 border-rose-300 bg-rose-50/70 text-sm sm:text-base leading-relaxed";
+                fbHeader.className = "font-display font-bold text-base mb-1 text-rose-700";
+                fbHeader.textContent = "😅 ยังไม่ถูกนะ ลองดูเฉลยด้านล่างเลย!";
+            }
+
+            fbBody.textContent = current.feedback;
+            fbBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.querySelector('span').textContent = qIndex === quizData.length - 1 ? "ดูสรุปคะแนน" : "ข้อต่อไป";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function handleNextQuiz() {
+            qIndex++;
+            if (qIndex < quizData.length) {
+                renderQuiz();
+            } else {
+                document.getElementById('quiz-play-area').classList.add('hidden');
+                document.getElementById('quiz-end-area').classList.remove('hidden');
+                document.getElementById('quiz-final-score').textContent = `${qScore} / ${quizData.length}`;
+
+                const endEmoji = document.getElementById('quiz-end-emoji');
+                const endMsg = document.getElementById('quiz-final-msg');
+                if (qScore === 4) {
+                    endEmoji.textContent = "🏆";
+                    endMsg.textContent = "สุดยอด! ตอบถูกหมดทุกข้อเลย เก่งมากๆ";
+                } else if (qScore >= 2) {
+                    endEmoji.textContent = "🌟";
+                    endMsg.textContent = "ทำได้ดีมาก! เข้าใจเรื่องพระธาตุไร้เงาแล้ว";
+                } else {
+                    endEmoji.textContent = "💪";
+                    endMsg.textContent = "ลองกลับไปเล่นแบบจำลองในแท็บที่ 1 แล้วมาลองใหม่นะ!";
+                }
+            }
+        }
+
+        function resetQuiz() {
+            qIndex = 0;
+            qScore = 0;
+            document.getElementById('quiz-score-label').textContent = "คะแนน: 0";
+            document.getElementById('quiz-end-area').classList.add('hidden');
+            document.getElementById('quiz-play-area').classList.remove('hidden');
+            renderQuiz();
+        }
+
+        // Start App
+        window.onload = function() {
+            update2DSimulation();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
